@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Ad Slot Scheduler</title>
+  <link href="style.css" rel="stylesheet">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><span class="mark" aria-hidden="true">▥</span>Ad Slot Scheduler</strong>
+      <span class="tag">Campaign simulator</span>
+    </header>
+    <h1>Plan the broadcast day</h1>
+    <p class="intro">Change channel capacity and move the clock to replay a day of placements.</p>
+    <p id="error" role="alert"></p>
+    <section>
+      <div class="row settings">
+        <label>Channels &nbsp; <select id="capacity"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+        <label class="row clock">Local time <input id="hour" type="range" min="8" max="20" value="13"><b id="time"></b></label>
+        <button id="step" class="primary">Next hour →</button>
+      </div>
+      <div class="viewport"><div id="board"></div></div>
+      <p class="note" id="waiting"></p>
+    </section>
+    <div class="split">
+      <section>
+        <div class="row"><h2>Campaigns</h2><small>Priority 1–5</small></div>
+        <div id="campaigns"></div>
+      </section>
+      <section>
+        <div class="row"><h2>Event log</h2><small id="count"></small></div>
+        <div id="events" aria-live="polite"></div>
+      </section>
+    </div>
+    <footer>Local demo &nbsp; / &nbsp; Synthetic examples only</footer>
+  </main>
+</body>
+</html>
